@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rolex — Timeless Precision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --gold: #C9A84C;
+            --gold-light: #E8C97A;
+            --gold-dark: #9A7B30;
+            --black: #0A0A0A;
+            --dark: #111111;
+            --dark-2: #1A1A1A;
+            --dark-3: #222222;
+            --dark-4: #2E2E2E;
+            --mid: #444444;
+            --light-text: #AAAAAA;
+            --white: #F5F0E8;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5vw;
+            height: 64px;
+            background: rgba(10,10,10,0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(201,168,76,0.15);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--light-text);
+            text-decoration: none;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0; right: 0;
+            height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { transform: scaleX(1); }
+
+        .nav-cta {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--black);
+            background: var(--gold);
+            padding: 9px 22px;
+            border-radius: 2px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .nav-cta:hover { background: var(--gold-light); }
+
+        /* ─── HERO ─── */
+        .hero {
+            position: relative;
+            min-height: 88vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background: radial-gradient(ellipse 70% 60% at 50% 40%, #1e1a0f 0%, var(--black) 70%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle 400px at 20% 60%, rgba(201,168,76,0.06) 0%, transparent 70%),
+                radial-gradient(circle 300px at 80% 30%, rgba(201,168,76,0.04) 0%, transparent 70%);
+        }
+
+        .hero-decoration {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(600px, 90vw);
+            height: min(600px, 90vw);
+            border-radius: 50%;
+            border: 1px solid rgba(201,168,76,0.06);
+            animation: rotateSlow 30s linear infinite;
+        }
+
+        .hero-decoration::before {
+            content: '';
+            position: absolute;
+            inset: 30px;
+            border-radius: 50%;
+            border: 1px solid rgba(201,168,76,0.08);
+        }
+
+        .hero-decoration::after {
+            content: '';
+            position: absolute;
+            inset: 60px;
+            border-radius: 50%;
+            border: 1px dashed rgba(201,168,76,0.05);
+        }
+
+        @keyframes rotateSlow {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .hero-content { position: relative; z-index: 2; padding: 40px 20px; }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid rgba(201,168,76,0.4);
+            padding: 8px 20px;
+            border-radius: 2px;
+            margin-bottom: 32px;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(60px, 10vw, 120px);
+            font-weight: 700;
+            line-height: 0.92;
+            letter-spacing: -0.01em;
+            color: var(--white);
+            animation: fadeUp 0.8s 0.15s ease both;
+        }
+
+        .hero h1 span {
+            display: block;
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(16px, 2.5vw, 22px);
+            font-weight: 300;
+            color: var(--light-text);
+            margin-top: 24px;
+            letter-spacing: 0.05em;
+            animation: fadeUp 0.8s 0.3s ease both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 44px;
+            animation: fadeUp 0.8s 0.45s ease both;
+        }
+
+        .btn-primary {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--black);
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            padding: 15px 40px;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(201,168,76,0.25);
+        }
+
+        .btn-outline {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: transparent;
+            padding: 15px 40px;
+            border: 1px solid rgba(201,168,76,0.4);
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            background: rgba(201,168,76,0.05);
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: clamp(28px, 5vw, 72px);
+            justify-content: center;
+            margin-top: 72px;
+            animation: fadeUp 0.8s 0.6s ease both;
+        }
+
+        .stat-item { text-align: center; }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 600;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--light-text);
+            margin-top: 6px;
+        }
+
+        .stat-divider {
+            width: 1px;
+            background: rgba(201,168,76,0.2);
+            align-self: stretch;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ─── SECTION HEADER ─── */
+        .section-header {
+            text-align: center;
+            padding: 80px 5vw 20px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 54px);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.1;
+        }
+
+        .section-desc {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 300;
+            color: var(--light-text);
+            max-width: 500px;
+            margin: 16px auto 0;
+            line-height: 1.7;
+        }
+
+        .gold-line {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 24px auto 0;
+        }
+
+        /* ─── COLLECTION GRID ─── */
+        .collection {
+            padding: 60px 5vw 100px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2px;
+            background: rgba(201,168,76,0.08);
+            border: 1px solid rgba(201,168,76,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .product-card {
+            position: relative;
+            background: var(--dark-2);
+            padding: 48px 32px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: background 0.4s;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .product-card:hover { background: var(--dark-3); }
+        .product-card:hover::before { opacity: 1; }
+
+        .card-number {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            color: rgba(201,168,76,0.35);
+            margin-bottom: 20px;
+        }
+
+        .card-img-wrap {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin-bottom: 32px;
+        }
+
+        .card-img-wrap::before {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+            transition: opacity 0.4s;
+            opacity: 0;
+        }
+
+        .product-card:hover .card-img-wrap::before { opacity: 1; }
+
+        .card-img-wrap img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 1px solid rgba(201,168,76,0.15);
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color 0.4s;
+            display: block;
+        }
+
+        .product-card:hover .card-img-wrap img {
+            transform: scale(1.06);
+            border-color: rgba(201,168,76,0.4);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            background: var(--gold);
+            color: var(--black);
+            padding: 5px 10px;
+            border-radius: 1px;
+        }
+
+        .card-collection {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .card-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .card-desc {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 15px;
+            font-weight: 300;
+            color: var(--light-text);
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .card-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+
+        .card-price-label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            color: var(--light-text);
+            margin-bottom: 28px;
+        }
+
+        .card-divider {
+            width: 40px;
+            height: 1px;
+            background: rgba(201,168,76,0.3);
+            margin: 0 auto 28px;
+        }
+
+        .card-btn {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: transparent;
+            border: 1px solid rgba(201,168,76,0.35);
+            padding: 12px 30px;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .card-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+        }
+
+        /* ─── FEATURED STRIP ─── */
+        .features-strip {
+            background: var(--dark-2);
+            border-top: 1px solid rgba(201,168,76,0.1);
+            border-bottom: 1px solid rgba(201,168,76,0.1);
+            padding: 48px 5vw;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .feature-item {}
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 16px;
+            border: 1px solid rgba(201,168,76,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-icon svg { width: 22px; height: 22px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+
+        .feature-title {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .feature-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 15px;
+            color: var(--light-text);
+            line-height: 1.5;
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--dark-2);
+            border-top: 1px solid rgba(201,168,76,0.1);
+            padding: 56px 5vw 32px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+        }
+
+        .footer-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            font-weight: 300;
+            color: var(--light-text);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--light-text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--gold); }
+
+        .footer-copy {
+            font-size: 11px;
+            color: var(--mid);
+            letter-spacing: 0.05em;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-stats { gap: 20px; }
+            .stat-divider { display: none; }
+            .product-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .features-grid { grid-template-columns: 1fr; }
+            .hero-actions { flex-direction: column; align-items: center; }
+            .btn-primary, .btn-outline { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <a class="nav-logo" href="#">ROLEX</a>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Collections</a></li>
+            <li><a href="#">Heritage</a></li>
+            <li><a href="#">Boutiques</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+        <a class="nav-cta" href="#">Enquire</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-decoration"></div>
+        <div class="hero-content">
+            <div class="hero-badge">Est. 1905 · Geneva, Switzerland</div>
+            <h1>
+                Timeless<br>
+                <span>Precision</span>
+            </h1>
+            <p class="hero-sub">Where craft meets eternity — every second, perfected.</p>
+            <div class="hero-actions">
+                <a class="btn-primary" href="#">Explore Collection</a>
+                <a class="btn-outline" href="#">Our Heritage</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">120</div>
+                    <div class="stat-label">Years of mastery</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number">2000+</div>
+                    <div class="stat-label">Components</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number">70+</div>
+                    <div class="stat-label">Global awards</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES STRIP -->
+    <div class="features-strip">
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                </div>
+                <div class="feature-title">In-House Movement</div>
+                <p class="feature-text">Calibres crafted entirely within our manufacture</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+                </div>
+                <div class="feature-title">Certified Excellence</div>
+                <p class="feature-text">COSC chronometer certification on every model</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div class="feature-title">5-Year Warranty</div>
+                <p class="feature-text">International guarantee on all timepieces</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+                </div>
+                <div class="feature-title">Oystersteel</div>
+                <p class="feature-text">904L steel — superior corrosion resistance</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- COLLECTION -->
+    <section class="collection">
+        <div class="section-header">
+            <div class="section-tag">2024 Collection</div>
+            <h2 class="section-title">Crown Jewels</h2>
+            <p class="section-desc">Each watch a testament to decades of horological refinement.</p>
+            <div class="gold-line"></div>
+        </div>
+
+        <div class="product-grid" style="margin-top: 60px;">
+
+            <div class="product-card">
+                <div class="card-number">01</div>
+                <div class="card-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600&auto=format&fit=crop&q=80" alt="Submariner">
+                    <span class="card-badge">Iconic</span>
+                </div>
+                <div class="card-collection">Oyster Perpetual</div>
+                <h3 class="card-name">Submariner<br>Date</h3>
+                <p class="card-desc">The quintessential diver's watch since 1953. Water-resistant to 300 metres.</p>
+                <div class="card-divider"></div>
+                <div class="card-price">$9,750</div>
+                <div class="card-price-label">Starting price (USD)</div>
+                <button class="card-btn">Discover Now</button>
+            </div>
+
+            <div class="product-card">
+                <div class="card-number">02</div>
+                <div class="card-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=600&auto=format&fit=crop&q=80" alt="Daytona">
+                    <span class="card-badge">Limited</span>
+                </div>
+                <div class="card-collection">Cosmograph</div>
+                <h3 class="card-name">Daytona<br>Gold</h3>
+                <p class="card-desc">The ultimate racing chronograph. Born on the circuits of Le Mans and Daytona.</p>
+                <div class="card-divider"></div>
+                <div class="card-price">$36,450</div>
+                <div class="card-price-label">Starting price (USD)</div>
+                <button class="card-btn">Discover Now</button>
+            </div>
+
+            <div class="product-card">
+                <div class="card-number">03</div>
+                <div class="card-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=600&auto=format&fit=crop&q=80" alt="Day-Date">
+                </div>
+                <div class="card-collection">President</div>
+                <h3 class="card-name">Day-Date<br>40</h3>
+                <p class="card-desc">The watch of presidents and visionaries. Exclusively in precious metals since 1956.</p>
+                <div class="card-divider"></div>
+                <div class="card-price">$48,200</div>
+                <div class="card-price-label">Starting price (USD)</div>
+                <button class="card-btn">Discover Now</button>
+            </div>
+
+            <div class="product-card">
+                <div class="card-number">04</div>
+                <div class="card-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1548169874-53e85f753f1e?w=600&auto=format&fit=crop&q=80" alt="GMT Master">
+                    <span class="card-badge">New</span>
+                </div>
+                <div class="card-collection">Oyster Perpetual</div>
+                <h3 class="card-name">GMT-Master<br>II</h3>
+                <p class="card-desc">Conceived for globe-trotters. Reads two time zones simultaneously with precision.</p>
+                <div class="card-divider"></div>
+                <div class="card-price">$11,100</div>
+                <div class="card-price-label">Starting price (USD)</div>
+                <button class="card-btn">Discover Now</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">ROLEX</div>
+        <div class="footer-tagline">A Crown for Every Achievement</div>
+        <ul class="footer-links">
+            <li><a href="#">Collections</a></li>
+            <li><a href="#">Watchmaking</a></li>
+            <li><a href="#">Heritage</a></li>
+            <li><a href="#">Philanthropy</a></li>
+            <li><a href="#">Boutiques</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+        <p class="footer-copy">&copy; 2024 Rolex SA, Geneva. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

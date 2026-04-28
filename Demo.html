@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        .A {
+            z-index: 1;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgb(63, 137, 240);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 40px 40px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .A1 {
+            width: 25vw;
+            height: auto;
+            background-color: aliceblue;
+            position: relative;
+            z-index: 2;
+            padding: 40px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            min-height: 250px;
+        }
+        .A1 h1 {
+            text-align: center;
+            color: rgb(63, 137, 240);
+            font-size: 32px;
+            margin: 0;
+        }
+        .A2 {
+            width: 28vw;
+            height: auto;
+            max-height: 55vh;
+            border: 2px solid white;
+            z-index: 2;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            color: white;
+            overflow-y: auto;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        .A2 h2 {
+            margin: 0 0 15px 0;
+            color: white;
+            font-size: 18px;
+        }
+        .A2 p {
+            line-height: 1.6;
+            font-size: 14px;
+            margin: 0;
+        }
+        .A3 {
+            width: 35vw;
+            height: 100vh;
+            position: absolute;
+            top: 0px;
+            right: 0vw;
+            z-index: 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 20px;
+        }
+        .A3 img {
+            width: auto;
+            height: 80vh;
+            object-fit: contain;
+        }
+        .A4 {
+            z-index: 3;
+            position: absolute;
+            top: 20px;
+            left: 40px;
+            display: flex;
+            gap: 35px;
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 15px 30px;
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+        }
+        .A4 div {
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+        .A4 div:hover {
+            color: rgb(255, 255, 255);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            transform: scale(1.05);
+        }
+        .A5 {
+            z-index: 1;
+        }
+        .B {
+            z-index: 2;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgb(63, 137, 240);
+        }
+        .B1 {
+            width: 35vw;
+            height: 50vh;
+            background-color: aliceblue;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+    <div class="A">
+        <div class="A1">
+            <h1>FRESH Unisex</h1>
+        </div>
+        <div class="A2"> 
+            <h2></h2>
+            <p>Twisted Tale of Modern Classic. A mythical fragrance that rephrases ancient elegance! Accents of almond and Bergamot at the top, are accentuated by lavender at its heart and ylang-ylang at its base, to manifest an irresistibly iconic appeal. A breath of Fresh air, this Eau De Toilette beautifully revives the glorious memories of the past; full of purity and versatility yet evoking limitless opportunities for the future!</p>
+        </div>
+        <div class="A3">
+            <img src="data:image/jpeg;base64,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" alt="perfum">
+        </div>
+        <div class="A4">
+            <div>Home</div>
+            <div>Contact</div>
+            <div>Login</div>
+        </div>
+    </div>
+    <div class="B">
+            <div class="B1">
+                <h1>Signin Here</h1>
+            </div>
+            <div class="B2"> 
+                <h2></h2>
+                <p>Twisted Tale of Modern Classic. A mythical fragrance that rephrases ancient elegance! Accents of almond and Bergamot at the top, are accentuated by lavender at its heart and ylang-ylang at its base, to manifest an irresistibly iconic appeal. A breath of Fresh air, this Eau De Toilette beautifully revives the glorious memories of the past; full of purity and versatility yet evoking limitless opportunities for the future!</p>
+            </div>
+    </div>
+</body>
+</html>
