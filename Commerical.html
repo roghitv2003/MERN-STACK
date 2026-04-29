@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body
+        {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+        .class1
+        {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            padding: 15px;
+            gap: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .class1 .box1 {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .class1 .box1:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+        
+        .class2
+        {
+            background: linear-gradient(135deg, #4d4d4d 0%, #333333 100%);
+            text-align: center;
+            font-size: x-large;
+            padding: 30px 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .class2 h1 {
+            margin: 0;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: fadeInDown 0.6s ease;
+        }
+        
+        .class3
+        {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            background: linear-gradient(135deg, #3d3d3d 0%, #242424 100%);
+            padding: 30px;
+            gap: 25px;
+            min-height: auto;
+        }
+        
+        .box1
+        {
+            background-color: #505050;
+            border-radius: 20px;
+            padding: 15px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .box
+        {
+            background: #2a2a2a;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow: hidden;
+        }
+        
+        .box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+        
+        .box h3 {
+            margin: 0 0 15px 0;
+            color: #ffffff;
+            font-size: 1.3em;
+        }
+        
+        .box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 15px 0;
+            transition: transform 0.3s ease;
+        }
+        
+        .box:hover img {
+            transform: scale(1.08);
+        }
+        
+        .box button {
+            background: linear-gradient(135deg, #505050 0%, #333333 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .box button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+        }
+        
+        .box button:active {
+            transform: translateY(0);
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 600px)
+        {
+            .class1
+            {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                padding: 10px;
+                gap: 8px;
+            }
+            
+            .class2 {
+                padding: 20px 15px;
+                font-size: large;
+            }
+            
+            .class3
+            {
+                grid-template-columns: 1fr;
+                padding: 15px;
+                gap: 15px;
+            }
+            
+            .box {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="class1">
+        <div class="box1">HOME</div>
+        <div class="box1">ABOUT</div>
+        <div class="box1">SERVICES</div>
+        <div class="box1">PORTFOLIO</div>
+        <div class="box1">CONTACT</div>
+        
+    </div>
+    <div class="class2">
+        <div class="box1">
+            <h1>Rolex</h1>
+        </div>
+    </div>
+    <div class="class3">
+        <div class="box">
+            <h3>Watch</h3>
+            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8d2F0Y2h8ZW58MHx8MHx8fDA%3D" alt="img">
+            <button>Buy Now</button>
+        </div>
+         <div class="box">
+            <h3>Watch</h3>
+            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8d2F0Y2h8ZW58MHx8MHx8fDA%3D" alt="img">
+            <button>Buy Now</button>
+        </div>
+        <div class="box">
+            <h3>Watch</h3>
+            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8d2F0Y2h8ZW58MHx8MHx8fDA%3D" alt="img">
+            <button>Buy Now</button>
+        </div>  
+        <div class="box">
+            <h3>Watch</h3>
+            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8d2F0Y2h8ZW58MHx8MHx8fDA%3D" alt="img">
+            <button>Buy Now</button>
+        </div>  
+    </div>
+</body>
+</html>
